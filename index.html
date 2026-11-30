@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ujian PJOK Kelas 2</title>
+  <style>
+    :root {
+      --blue: #2563eb;
+      --dark: #1e3a8a;
+      --bg: #eff6ff;
+      --ink: #172554
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #dbeafe, #f8fafc);
+      color: var(--ink)
+    }
+
+    header {
+      background: linear-gradient(120deg, #1d4ed8, #3b82f6);
+      color: white;
+      padding: 30px 18px;
+      text-align: center
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+      font-size: clamp(25px, 5vw, 36px)
+    }
+
+    header p {
+      margin: 0;
+      opacity: .95
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 24px auto;
+      padding: 0 15px 40px
+    }
+
+    .panel {
+      background: white;
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 8px 25px #1e40af18;
+      margin-bottom: 18px
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      color: var(--dark);
+      font-size: 21px
+    }
+
+    .identity {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px
+    }
+
+    label {
+      font-weight: 700;
+      font-size: 14px;
+      display: block;
+      margin-bottom: 7px
+    }
+
+    input[type=text] {
+      width: 100%;
+      padding: 12px;
+      border: 1.5px solid #bfdbfe;
+      border-radius: 10px;
+      font-size: 16px;
+      outline: none
+    }
+
+    input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px #3b82f622
+    }
+
+    .instructions {
+      background: #eff6ff;
+      border-left: 4px solid var(--blue);
+      padding: 12px 14px;
+      border-radius: 8px;
+      line-height: 1.5
+    }
+
+    .progress-wrap {
+      height: 9px;
+      background: #dbeafe;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-top: 10px
+    }
+
+    .progress {
+      height: 100%;
+      width: 0;
+      background: #2563eb;
+      transition: width .2s
+    }
+
+    .question {
+      padding: 16px 0;
+      border-bottom: 1px solid #e5e7eb
+    }
+
+    .question:last-child {
+      border: 0
+    }
+
+    .q-title {
+      font-weight: 700;
+      line-height: 1.5;
+      margin-bottom: 10px
+    }
+
+    .q-number {
+      display: inline-grid;
+      place-items: center;
+      background: #dbeafe;
+      color: #1d4ed8;
+      border-radius: 8px;
+      width: 30px;
+      height: 30px;
+      margin-right: 8px
+    }
+
+    .answer {
+      max-width: 520px
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 20px
+    }
+
+    button {
+      border: 0;
+      border-radius: 11px;
+      padding: 13px 20px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer
+    }
+
+    .primary {
+      background: #2563eb;
+      color: white
+    }
+
+    .primary:hover {
+      background: #1d4ed8
+    }
+
+    .secondary {
+      background: #e2e8f0;
+      color: #1e293b
+    }
+
+    #result {
+      display: none
+    }
+
+    .score {
+      font-size: 42px;
+      font-weight: 800;
+      color: #2563eb;
+      margin: 5px 0
+    }
+
+    .review-item {
+      padding: 12px;
+      border-radius: 10px;
+      margin: 9px 0;
+      line-height: 1.5
+    }
+
+    .correct {
+      background: #dcfce7
+    }
+
+    .wrong {
+      background: #fee2e2
+    }
+
+    footer {
+      text-align: center;
+      color: #64748b;
+      font-size: 13px;
+      padding: 10px
+    }
+
+    @media(max-width:600px) {
+      .identity {
+        grid-template-columns: 1fr
+      }
+
+      .panel {
+        padding: 17px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>📘 Ujian PJOK Kelas 2</h1>
+    <p>Latihan soal Pendidikan Jasmani, Olahraga, dan Kesehatan</p>
+  </header>
+  <main class="container">
+    <section class="panel">
+      <h2>Identitas Siswa</h2>
+      <div class="identity">
+        <div><label for="nama">Nama lengkap</label><input id="nama" type="text" placeholder="Masukkan nama siswa"></div>
+        <div><label for="kelas">Kelas</label><input id="kelas" type="text" placeholder="Contoh: 2A"></div>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Petunjuk Pengerjaan</h2>
+      <div class="instructions">Isilah jawaban pada setiap nomor dengan benar. Kerjakan semua 25 soal, lalu tekan tombol
+        <b>Kumpulkan Jawaban</b> untuk melihat nilai.</div>
+      <p id="progressText">Sudah dijawab: 0 dari 25 soal</p>
+      <div class="progress-wrap">
+        <div class="progress" id="progress"></div>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Soal Ujian</h2>
+      <form id="quizForm">
+        <div id="questions"></div>
+        <div class="actions">
+          <button type="submit" class="primary">✓ Kumpulkan Jawaban</button>
+          <button type="button" class="secondary" onclick="resetQuiz()">Ulangi Ujian</button>
+        </div>
+      </form>
+    </section>
+    <section class="panel" id="result">
+      <h2>Hasil Ujian</h2>
+      <p id="studentResult"></p>
+      <div class="score" id="score"></div>
+      <p id="summary"></p>
+      <h2 style="margin-top:24px">Pembahasan Jawaban</h2>
+      <div id="review"></div>
+      <button class="primary" onclick="window.print()">Cetak Hasil</button>
+    </section>
+  </main>
+  <footer>Website latihan PJOK • Kelas 2</footer>
+  <script>
+    const questions = [
+      ["Gerakan berlari membuat tubuh menjadi ....", ["sehat", "malas", "lemah"], 0],
+      ["Saat bermain sepak bola, bola ditendang menggunakan ....", ["tangan", "kaki", "kepala"], 1],
+      ["Permainan sepak bola dimainkan secara ....", ["sendiri", "berkelompok", "berpasangan saja"], 1],
+      ["Gerakan melompat dilakukan dengan menggunakan ....", ["kaki", "tangan", "kepala"], 0],
+      ["Alat yang digunakan untuk bermain bulu tangkis adalah ....", ["raket dan kok", "bola besar", "tongkat"], 0],
+      ["Saat bermain bola basket, bola dipantulkan menggunakan ....", ["kaki", "kepala", "tangan"], 2],
+      ["Gerakan melempar bola menggunakan ....", ["tangan", "kaki", "lutut"], 0],
+      ["Setelah selesai berolahraga, sebaiknya melakukan ....", ["pendinginan", "langsung tidur", "makan banyak"], 0],
+      ["Agar tubuh sehat, kita harus rajin ....", ["berolahraga", "bermalas-malasan", "begadang"], 0],
+      ["Mandi sebaiknya dilakukan sebanyak ....", ["sekali seminggu", "dua kali sehari", "sebulan sekali"], 1],
+      ["Agar gigi tetap bersih, kita harus ....", ["menggosok gigi", "tidak makan", "tidak minum"], 0],
+      ["Saat berolahraga, kita sebaiknya memakai ....", ["pakaian tidur", "pakaian olahraga", "seragam pesta"], 1],
+      ["Ketika berjalan, pandangan mata sebaiknya ke ....", ["belakang", "bawah terus", "depan"], 2],
+      ["Gerakan mengayunkan tangan dapat melatih ....", ["kelenturan", "pendengaran", "penglihatan"], 0],
+      ["Saat bermain, kita harus menaati ....", ["aturan permainan", "keinginan sendiri", "larangan teman"], 0],
+      ["Jika teman terjatuh saat bermain, kita harus ....", ["menertawakan", "menolongnya", "meninggalkannya"], 1],
+      ["Gerakan berdiri dengan satu kaki melatih ....", ["keseimbangan", "kecepatan membaca", "pendengaran"], 0],
+      ["Saat berenang, kita harus berada di bawah pengawasan ....", ["teman sebaya saja", "orang dewasa atau guru", "tidak perlu siapa pun"], 1],
+      ["Ketika bermain di lapangan, kita harus menjaga ....", ["kebersihan", "keributan", "sampah"], 0],
+      ["Gerakan menekuk lutut termasuk gerakan ....", ["nonlokomotor", "lokomotor", "berpindah tempat"], 0],
+      ["Gerakan berjalan dan berlari termasuk gerak ....", ["lokomotor", "nonlokomotor", "diam"], 0],
+      ["Contoh gerakan nonlokomotor adalah ....", ["berlari", "melompat ke depan", "mengayunkan tangan"], 2],
+      ["Kita membutuhkan air putih agar tubuh tidak ....", ["haus", "mengantuk", "kotor"], 0],
+      ["Saat cuaca panas setelah berolahraga, kita sebaiknya ....", ["minum air putih", "berlari lebih cepat", "tidak minum"], 0],
+      ["Agar tubuh tetap sehat, kita harus tidur dengan ....", ["cukup", "sangat larut", "sebentar saja"], 0]
+    ];
+    const questionsEl = document.getElementById('questions');
+    questions.forEach((q, i) => {
+      const div = document.createElement('div'); div.className = 'question';
+      div.innerHTML = `<div class="q-title"><span class="q-number">${i + 1}</span>${q[0]}</div>
+ <div class="answer"><input type="text" id="ans${i}" autocomplete="off" placeholder="Tulis jawaban nomor ${i + 1}" aria-label="Jawaban nomor ${i + 1}"></div>`;
+      questionsEl.appendChild(div);
+    });
+    function updateProgress() {
+      const count = questions.filter((q, i) => document.getElementById('ans' + i).value.trim() !== '').length;
+      document.getElementById('progressText').textContent = `Sudah dijawab: ${count} dari ${questions.length} soal`;
+      document.getElementById('progress').style.width = (count / questions.length * 100) + '%';
+    }
+    questions.forEach((q, i) => document.getElementById('ans' + i).addEventListener('input', updateProgress));
+    function normalize(s) {return s.toLowerCase().trim().replace(/[.,!?]/g, '').replace(/\s+/g, ' ')}
+    function submitQuiz(e) {
+      e.preventDefault();
+      const nama = document.getElementById('nama').value.trim();
+      const kelas = document.getElementById('kelas').value.trim();
+      if (!nama || !kelas) {alert('Silakan isi nama dan kelas terlebih dahulu.'); return }
+      let benar = 0, review = '';
+      questions.forEach((q, i) => {
+        const given = document.getElementById('ans' + i).value;
+        const expected = q[1][q[2]];
+        const ok = normalize(given) === normalize(expected);
+        if (ok) benar++;
+        review += `<div class="review-item ${ok ? 'correct' : 'wrong'}"><b>${i + 1}. ${q[0]}</b><br>Jawaban kamu: ${given.trim() || '(kosong)'}<br>Jawaban benar: <b>${expected}</b> ${ok ? '✓ Benar' : '✗ Belum tepat'}</div>`;
+      });
+      const nilai = Math.round(benar / questions.length * 100);
+      document.getElementById('studentResult').textContent = `Nama: ${nama} • Kelas: ${kelas}`;
+      document.getElementById('score').textContent = nilai;
+      document.getElementById('summary').textContent = `Jawaban benar: ${benar} • Jawaban salah/kosong: ${questions.length - benar} • Nilai maksimal: 100`;
+      document.getElementById('review').innerHTML = review;
+      document.getElementById('result').style.display = 'block';
+      document.getElementById('result').scrollIntoView({behavior: 'smooth'});
+    }
+    document.getElementById('quizForm').addEventListener('submit', submitQuiz);
+    function resetQuiz() {
+      if (!confirm('Yakin ingin menghapus semua jawaban dan mengulang ujian?')) return;
+      questions.forEach((q, i) => document.getElementById('ans' + i).value = '');
+      document.getElementById('nama').value = '';
+      document.getElementById('kelas').value = '';
+      document.getElementById('result').style.display = 'none';
+      updateProgress(); window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+  </script>
+</body>
+
+</html>
